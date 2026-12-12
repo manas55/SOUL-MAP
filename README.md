@@ -1,6 +1,7 @@
 # SOUL-MAP — code & data for reproducibility
 
-Companion package for *"SOUL-MAP: Federated Machine Unlearning for UAV-LLM Swarms via Multi-modal Adaptive Pruning and Zero-Knowledge Verification"* 
+Companion package for *"SOUL-MAP: Federated Machine Unlearning for UAV-LLM Swarms via Multi-modal Adaptive Pruning and
+Zero-Knowledge Verification"* (PAPER023464, IJCNIS 2026).
 
 ## What this package is — and is not
 | Part | Status |
@@ -23,7 +24,7 @@ Datasets are read from `data/surrogate/<name>.csv` (regenerated deterministicall
 Columns: `sample_id, dataset, split{retain,forget,test,shadow_in,shadow_out}, group_id, y (observed, noisy), y_true, <modality>_<j>`.
 `data/partition_manifest_K8_beta0.5.csv` lists the Dirichlet client of every pool sample for each seed.
 
-
+## Implementation choices where the manuscript is silent (all in `soulmap/config.py`)
 * Model: 3 modality encoders + gated cross-modal fusion MLP (not a 3-layer causal Transformer); CE for txt/vis, MSE reconstruction for telemetry.
 * Mask aggregation: forget-share-weighted vote, reset if vote >= `vote_nu`=0.3; masks recomputed in the first `mask_rounds`=3 rounds; recovery (Alg. 1 line 10) is applied to the reset coordinates only, so the uplink is *mask + sparse values*.
 * `dp_clip`, `dp_sigma` (Theorem 1) are blank in the manuscript and Algorithm 1 has no clipping/noise step: the mechanism is implemented but **off** by default.
